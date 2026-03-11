@@ -1,0 +1,280 @@
+# AI Intent Routing System
+
+## Overview
+
+This project implements an **AI Intent Router**, a system that intelligently routes user queries to specialized AI personas. Instead of using a single large prompt, the system first classifies the user's intent and then routes the request to a domain-specific expert.
+
+This architecture improves response accuracy, modularity, and scalability compared to traditional single-prompt systems.
+
+The application demonstrates a **production-style AI design pattern: Intent Classification → Prompt Routing → Response Generation**.
+
+---
+
+# System Architecture
+
+```
+User Message
+      │
+      ▼
+Intent Classifier (LLM)
+      │
+      ▼
+Intent + Confidence
+      │
+      ▼
+Router
+      │
+ ┌────┼────┬────┬────┐
+ ▼    ▼    ▼    ▼
+Code  Data Writing Career
+Expert Expert Coach Advisor
+      │
+      ▼
+Final AI Response
+```
+
+---
+
+# Features
+
+* Intent classification using LLM
+* Prompt routing to expert personas
+* JSON structured output
+* Confidence-based routing
+* Error handling for malformed responses
+* Request logging using JSON Lines
+* Modular and scalable architecture
+* CLI interface for testing
+
+---
+
+# Expert Personas
+
+The system supports four specialized AI personas:
+
+### Code Expert
+
+Provides production-quality code with explanations and best practices.
+
+### Data Analyst
+
+Analyzes datasets and explains statistical insights and visualizations.
+
+### Writing Coach
+
+Improves writing clarity by identifying grammar, structure, and tone issues.
+
+### Career Advisor
+
+Provides actionable career guidance and asks clarifying questions.
+
+---
+
+# Project Structure
+
+```
+ai-intent-router
+│
+├── app.py
+├── classifier.py
+├── router.py
+├── prompts.py
+├── logger.py
+├── route_log.jsonl
+├── .env
+│
+└── tests
+    └── test_messages.txt
+```
+
+---
+
+# Installation
+
+Clone the repository:
+
+```
+git clone https://github.com/your-username/ai-intent-router.git
+cd ai-intent-router
+```
+
+Create a virtual environment:
+
+```
+python -m venv venv
+```
+
+Activate the environment:
+
+Windows:
+
+```
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```
+pip install openai python-dotenv
+```
+
+---
+
+# API Configuration
+
+Create a `.env` file in the project root:
+
+```
+GROQ_API_KEY=your_api_key_here
+```
+
+This project uses the API from **Groq** with the **Llama 3.1** model.
+
+---
+
+# Running the Application
+
+Run the CLI interface:
+
+```
+python app.py
+```
+
+Example usage:
+
+```
+User: how do i sort a list in python
+Intent: code
+Confidence: 0.95
+Response: <AI generated answer>
+```
+
+---
+
+# Logging
+
+Every request is logged in:
+
+```
+route_log.jsonl
+```
+
+Example log entry:
+
+```
+{
+ "intent": "code",
+ "confidence": 0.95,
+ "user_message": "how do i sort list in python",
+ "final_response": "..."
+}
+```
+
+This allows monitoring and debugging of routing decisions.
+
+---
+
+# Error Handling
+
+The system handles malformed responses gracefully.
+
+If the classifier returns invalid JSON, the system automatically falls back to:
+
+```
+{
+ "intent": "unclear",
+ "confidence": 0.0
+}
+```
+
+and asks the user for clarification.
+
+---
+
+# Testing
+
+Sample test messages are provided in:
+
+```
+tests/test_messages.txt
+```
+
+Examples include:
+
+* coding questions
+* data analysis queries
+* writing improvement requests
+* career advice prompts
+* ambiguous queries
+
+---
+
+# Production Improvements
+
+The project includes a **confidence threshold** to prevent incorrect routing.
+
+If classification confidence is below 0.7, the system treats the request as unclear and asks for clarification.
+
+This design improves reliability and reflects real-world AI system practices.
+
+---
+
+# Technologies Used
+
+Python
+LLM API via **Groq**
+Model: **Llama 3.1**
+JSON logging
+Prompt engineering
+
+---
+
+# Key Learning Outcomes
+
+* Prompt engineering
+* Intent classification
+* LLM routing architecture
+* Structured JSON outputs
+* Error handling
+* Modular AI system design
+
+---
+
+
+Architecture Diagram:
+
+             +-------------------+
+             |    User Message   |
+             +---------+---------+
+                       |
+                       v
+            +----------------------+
+            | Intent Classifier LLM|
+            +----------+-----------+
+                       |
+            +----------+-----------+
+            | Intent + Confidence  |
+            +----------+-----------+
+                       |
+                       v
+                 +-----------+
+                 |  Router   |
+                 +-----------+
+          _________|_____|_______
+         |         |     |       |
+         v         v     v       v
+   +---------+ +--------+ +---------+ +---------+
+   |  Code   | |  Data  | | Writing | | Career  |
+   | Expert  | |Expert  | | Coach   | | Advisor |
+   +---------+ +--------+ +---------+ +---------+
+         |         |        |         |
+         +---------+--------+---------+
+                       |
+                       v
+                Final AI Response
+                
+# Author
+
+MAHABOOB SUBHANI SHAIK
+B.Tech Computer Science
+Aditya University
