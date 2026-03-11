@@ -16,9 +16,10 @@ def main():
 
         intent = classify_intent(message)
 
-        # Confidence threshold (production practice)
-if intent["confidence"] < 0.7:
-    intent["intent"] = "unclear"
+        # Confidence threshold (production improvement)
+        if intent["confidence"] < 0.7:
+            intent["intent"] = "unclear"
+
         response = route_and_respond(message, intent)
 
         print("\nIntent:", intent["intent"])
@@ -31,6 +32,7 @@ if intent["confidence"] < 0.7:
             message,
             response
         )
+
 
 if __name__ == "__main__":
     main()
